@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f2e 100%);
+    color: #00ffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Grid background effect */
+.grid-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(0deg, transparent 24%, rgba(0, 255, 255, 0.05) 25%, rgba(0, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.05) 75%, rgba(0, 255, 255, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 255, 255, 0.05) 25%, rgba(0, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.05) 75%, rgba(0, 255, 255, 0.05) 76%, transparent 77%, transparent);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+.calculator-wrapper {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: rgba(10, 14, 39, 0.9);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3), inset 0 0 30px rgba(0, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    animation: pulse-border 3s infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3), inset 0 0 30px rgba(0, 255, 255, 0.05);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(0, 255, 255, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ff00;
+    letter-spacing: 3px;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.3;
+    }
+}
+
+.calculator {
+    margin-bottom: 30px;
+}
+
+.display-section {
+    background: rgba(0, 20, 40, 0.9);
+    border: 2px solid #ff00ff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 20px rgba(255, 0, 255, 0.1), 0 0 20px rgba(255, 0, 255, 0.2);
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.previous-operand {
+    color: rgba(0, 255, 255, 0.5);
+    font-size: 20px;
+    min-height: 24px;
+    text-align: right;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.current-operand {
+    color: #00ffff;
+    font-size: 40px;
+    font-weight: bold;
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #008080;
+    letter-spacing: 2px;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 20px;
+    border: 2px solid;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s;
+    z-index: -1;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-number {
+    background: rgba(0, 255, 0, 0.1);
+    border-color: #00ff00;
+    color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3), inset 0 0 10px rgba(0, 255, 0, 0.05);
+    text-shadow: 0 0 5px #00ff00;
+}
+
+.btn-number:hover {
+    background: rgba(0, 255, 0, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6), inset 0 0 10px rgba(0, 255, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.btn-number:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.8), inset 0 0 15px rgba(0, 255, 0, 0.2);
+}
+
+.btn-operator {
+    background: rgba(255, 0, 255, 0.1);
+    border-color: #ff00ff;
+    color: #ff00ff;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.05);
+    text-shadow: 0 0 5px #ff00ff;
+}
+
+.btn-operator:hover {
+    background: rgba(255, 0, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6), inset 0 0 10px rgba(255, 0, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.btn-operator:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.8), inset 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+.btn-function {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: #00ffff;
+    color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.05);
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.btn-function:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6), inset 0 0 10px rgba(0, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.btn-function:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), inset 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.btn-equals {
+    background: rgba(255, 0, 0, 0.15);
+    border-color: #ff0080;
+    color: #ff0080;
+    box-shadow: 0 0 10px rgba(255, 0, 128, 0.4), inset 0 0 10px rgba(255, 0, 128, 0.1);
+    text-shadow: 0 0 5px #ff0080;
+}
+
+.btn-equals:hover {
+    background: rgba(255, 0, 80, 0.25);
+    box-shadow: 0 0 25px rgba(255, 0, 128, 0.7), inset 0 0 15px rgba(255, 0, 128, 0.2);
+    transform: scale(1.05);
+}
+
+.btn-equals:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 40px rgba(255, 0, 128, 1), inset 0 0 20px rgba(255, 0, 128, 0.3);
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.history-section {
+    background: rgba(20, 0, 40, 0.6);
+    border: 2px solid #8000ff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(128, 0, 255, 0.2), inset 0 0 15px rgba(128, 0, 255, 0.05);
+}
+
+.history-title {
+    font-size: 14px;
+    color: #8000ff;
+    text-shadow: 0 0 5px #8000ff;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.history-item {
+    background: rgba(128, 0, 255, 0.1);
+    border-left: 2px solid #00ff00;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #00ffff;
+    word-break: break-all;
+}
+
+.history-empty {
+    color: rgba(128, 0, 255, 0.5);
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+    font-style: italic;
+}
+
+.btn-clear-history {
+    width: 100%;
+    padding: 8px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid #ff0080;
+    color: #ff0080;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    transition: all 0.2s;
+    text-shadow: 0 0 3px #ff0080;
+    letter-spacing: 1px;
+}
+
+.btn-clear-history:hover {
+    background: rgba(255, 0, 80, 0.2);
+    box-shadow: 0 0 10px rgba(255, 0, 128, 0.4);
+}
+
+/* Scrollbar styling */
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: rgba(128, 0, 255, 0.1);
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.4);
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.7);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .calculator-wrapper {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .current-operand {
+        font-size: 32px;
+    }
+
+    .btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+}
